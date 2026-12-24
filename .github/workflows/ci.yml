@@ -32,10 +32,10 @@ jobs:
         run: npm run lint
     
       - name: Tests et couverture
-        run: npm run test:coverage        # échoue si la couverture passe sous les seuils
+        run: npm run coverage      
     
       - name: Publier le rapport de couverture
-        if: always()                      # même si les tests ont échoué
+        if: always()                      
         uses: actions/upload-artifact@v7
         with:
           name: couverture-api
@@ -52,6 +52,8 @@ jobs:
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: test
+          MYSQL_USER: pretmatos
+          MYSQL_PASSWORD: testmdp
         ports:
           - 3306:3306
         options: --health-cmd "mysqladmin ping" --health-interval 10s --health-timeout 5s --health-retries 5
@@ -71,6 +73,7 @@ jobs:
           cache: npm
           cache-dependency-path: api/package-lock.json
       - name: Installer les dépendances
+        working-directory: api
         run: npm ci
       - name: Initialiser la base de données
         working-directory: .
