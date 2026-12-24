@@ -1,0 +1,87 @@
+name: CI
+on: 
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    name: Lint et tests unitaires
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api   
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+    
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm   
+          cache-dependency-path: api/package-lock.json
+    
+      - name: Installer les dépendances
+        run: npm ci
+    
+      - name: Lint
+        run: npm run lint
+    
+      - name: Tests et couverture
+        run: npm run coverage      
+    
+      - name: Publier le rapport de couverture
+        if: always()                      
+        uses: actions/upload-artifact@v7
+        with:
+          name: couverture-api
+          path: api/coverage/
+          retention-days: 7
+  
+  integration:
+    name: Tests d'intégration (MySQL)
+    needs: qualite
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: test
+          MYSQL_USER: pretmatos
+          MYSQL_PASSWORD: testmdp
+        ports:
+          - 3306:3306
+        options: --health-cmd "mysqladmin ping" --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_USER: pretmatos
+      DB_PASSWORD: testmdp
+      DB_NAME: test
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v7
+      - name: Installer Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - name: Installer les dépendances
+        working-directory: api
+        run: npm ci
+      - name: Initialiser la base de données
+        working-directory: .
+        run: |
+          mysql -h "$DB_HOST" -P "$DB_PORT" \
+            -u "$DB_USER" -p"$DB_PASSWORD" \
+            "$DB_NAME" < db/schema.sql
+      - name: Tests d'intégration
+        working-directory: api
+        run: npm run test:integration
+      

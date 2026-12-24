@@ -121,4 +121,49 @@ npm notice run vitest run tests/integration
    Start at  09:47:54
    Duration  652ms (import 62%, tests 26%, transform 11%, worker 1%)
 
-   
+C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> docker compose up -d db                                                                  
+[+] up 1/1
+ ✔ Container pretmatos-db-1 Running                                              0.0s
+
+PS C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> npm ci              
+
+added 218 packages, and audited 219 packages in 4s
+
+68 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+PS C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> npm run test:unit
+npm notice run pretmatos-api@1.0.0 test:unit
+npm notice run vitest run tests/unit
+
+ RUN  v5.1.2 C:/Users/Arthur/Documents/cda/déploiement/eval/pretmatos/api
+
+ ✓ tests/unit/app.test.js (8 tests) 76ms
+ ✓ tests/unit/regles.test.js (10 tests) 6ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  11:10:29
+   Duration  666ms (import 61%, tests 23%, transform 13%, worker 4%)
+
+PS C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> npm run test:integration
+npm notice run pretmatos-api@1.0.0 test:integration
+npm notice run vitest run tests/integration
+
+ RUN  v5.1.2 C:/Users/Arthur/Documents/cda/déploiement/eval/pretmatos/api
+
+ ✓ tests/integration/prets.test.js (5 tests) 191ms
+   ✓ Le matériel, avec MySQL (1)
+     ✓ liste le matériel du jeu de données, tout disponible 76ms
+   ✓ Les prêts, avec MySQL (4)
+     ✓ enregistre un prêt et rend le matériel indisponible 22ms
+     ✓ refuse de prêter un matériel déjà prêté (409) 24ms
+     ✓ enregistre le retour : le matériel redevient disponible 32ms
+     ✓ refuse de rendre un prêt déjà rendu (409) 30ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  11:10:59
+   Duration  715ms (import 55%, tests 34%, transform 10%, worker 1%)
