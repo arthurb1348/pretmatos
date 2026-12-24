@@ -29,7 +29,7 @@ export function validerId(valeur) {
 // On ne prête qu'un matériel qui existe et qui n'est pas déjà prêté.
 export function verifierDisponible(materiel) {
   if (!materiel) {
-    throw new HttpError(404, 'Matériel introuvable.');
+    throw new HttpError(204, 'Matériel introuvable.');
   }
   if (!materiel.disponible) {
     throw new HttpError(409, 'Ce matériel est déjà prêté.');
