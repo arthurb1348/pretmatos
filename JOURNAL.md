@@ -191,3 +191,44 @@ npm notice run vitest run tests/integration
 La suppression du fichier .env du suivi Git ne supprime pas son contenu de l'historique des commits.  
 Les anciens mots de passe restent accessibles dans les anciennes versions du dépôt.
 
+## 4.2
+
+arthur@vm-arthur:~/pretmatos-test$ ls -R
+.:
+db  docker-compose.deploy.yml
+
+./db:
+schema.sql
+arthur@vm-arthur:~/pretmatos-test$ export REPO=arthurb1348/pretmatos
+arthur@vm-arthur:~/pretmatos-test$ export IMAGE_TAG=1.0.0
+arthur@vm-arthur:~/pretmatos-test$ export HOST_PORT=8099
+arthur@vm-arthur:~/pretmatos-test$ export DB_PASSWORD=essai
+arthur@vm-arthur:~/pretmatos-test$ docker compose -p pretmatos-test -f docker-compose.deploy.yml config --quiet
+
+arthur@vm-arthur:~/pretmatos-test$ docker compose -p pretmatos-test -f docker-compose.deploy.yml config --images
+ghcr.io/arthurb1348/pretmatos-api:1.0.0
+mysql:8.4
+
+arthur@vm-arthur:~/pretmatos-test$ docker compose -p pretmatos-test -f docker-compose.deploy.yml up -d --wait
+[+] up 5/5
+ ✔ Image ghcr.io/arthurb1348/pretmatos-api:1.0.0 Pulled                                                                                                                                                     54.0s
+ ✔ Network pretmatos-test_default                Created                                                                                                                                                     0.1s
+ ✔ Volume pretmatos-test_pretmatos-data          Created                                                                                                                                                     0.0s
+ ✔ Container pretmatos-test-db-1                 Healthy                                                                                                                                                    39.9s
+ ✔ Container pretmatos-test-api-1                Healthy                                                                                                                                                    39.5s
+arthur@vm-arthur:~/pretmatos-test$ docker compose -p pretmatos-test -f docker-compose.deploy.yml ps
+NAME                   IMAGE                                     COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+pretmatos-test-api-1   ghcr.io/arthurb1348/pretmatos-api:1.0.0   "node src/server.js"     api       About a minute ago   Up 23 seconds                 0.0.0.0:8099->3000/tcp, [::]:8099->3000/tcp
+pretmatos-test-db-1    mysql:8.4                                 "docker-entrypoint.s…"   db        About a minute ago   Up About a minute (healthy)   3306/tcp, 33060/tcp
+
+arthur@vm-arthur:~/pretmatos-test$ curl http://localhost:8099/api/health
+{"status":"ok","version":"1.0.0"}[16:29:35] arthur@vm-arthur:~/pretmatos-test$ curl http://localhost:8099/api/materiels
+[{"id":1,"nom":"Portable Dell Latitude nÂ°1","categorie":"ordinateur","disponible":true},{"id":2,"nom":"Portable Dell Latitude nÂ°2","categorie":"ordinateur","disponible":true},{"id":3,"nom":"Portable Lenovo ThinkPad nÂ°1","categorie":"ordinateur","disponible":true},{"id":4,"nom":"CÃ¢ble HDMI 2 m","categorie":"cÃ¢ble","disponible":true},{"id":5,"nom":"Adaptateur USB-C vers HDMI","categorie":"cÃ¢ble","disponible":true},{"id":6,"nom":"Casque audio Jabra","categorie":"audio","disponible":true}][16:29:43] arthur@vm-arthur:~/pretmatos-test$
+
+arthur@vm-arthur:~/pretmatos-test$ docker compose -p pretmatos-test -f docker-compose.deploy.yml down -v
+[+] down 4/4
+ ✔ Container pretmatos-test-api-1       Removed                                                                                                                                                             10.7s
+ ✔ Container pretmatos-test-db-1        Removed                                                                                                                                                              1.6s
+ ✔ Volume pretmatos-test_pretmatos-data Removed                                                                                                                                                              0.0s
+ ✔ Network pretmatos-test_default       Removed                                                                                                                                                              0.2s
+arthur@vm-arthur:~/pretmatos-test$ docker volume ls | grep pretmatos-test
