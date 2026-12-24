@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { HttpError, validerEmprunteur, validerId, verifierDisponible } from '../../src/regles.js';
+import { HttpError, validerEmprunteur, validerId, verifierDisponible, verifierRetour } from '../../src/regles.js';
 
 describe('validerEmprunteur', () => {
   it('renvoie le nom sans les espaces autour', () => {
@@ -56,6 +56,17 @@ describe('verifierDisponible', () => {
       expect.unreachable();
     } catch (err) {
       expect(err.status).toBe(404);
+    }
+  });
+});
+
+describe('verifierRetour', () => {
+  it ('Refuse un retour déjà rendu (409)', () => {
+    try {
+      verifierRetour({ id: 1, rendu: true });
+      expect.unreachable();
+    } catch (err) {
+      expect(err.status).toBe(409);
     }
   });
 });
