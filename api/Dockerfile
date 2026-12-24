@@ -2,7 +2,7 @@ FROM node:26-alpine
 RUN apk upgrade --no-cache
 WORKDIR /app
 
-COPY COPY package.json package-lock.json ./
+COPY package.json package-lock.json ./
 
 RUN npm ci --omit=dev
 
