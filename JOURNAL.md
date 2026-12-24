@@ -1,3 +1,5 @@
+## 1.1
+
 C:\Users\Arthur\Documents\cda\déploiement\eval> git clone https://github.com/arthurb1348/pretmatos           
 Cloning into 'pretmatos'...
 remote: Enumerating objects: 27, done.
@@ -100,7 +102,7 @@ npm notice run vitest run tests/unit
    Start at  09:43:41
    Duration  696ms (import 58%, tests 25%, transform 13%, worker 3%)
 
-C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> $env:DB_PORT="3307"; $env:DB_USER="pretmatos"; $env:DB_PASSWORD="Pr3tM@tos-dev"; $env:DB_NAME="pretmatos"
+C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> $env:DB_PORT="****"; $env:DB_USER="****"; $env:DB_PASSWORD="****"; $env:DB_NAME="****"
 
 PS C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> npm run test:integration
 npm notice run pretmatos-api@1.0.0 test:integration
@@ -133,6 +135,9 @@ added 218 packages, and audited 219 packages in 4s
   run `npm fund` for details
 
 found 0 vulnerabilities
+
+
+## 1.2 
 
 PS C:\Users\Arthur\Documents\cda\déploiement\eval\pretmatos\api> npm run test:unit
 npm notice run pretmatos-api@1.0.0 test:unit
@@ -167,3 +172,22 @@ npm notice run vitest run tests/integration
       Tests  5 passed (5)
    Start at  11:10:59
    Duration  715ms (import 55%, tests 34%, transform 10%, worker 1%)
+
+## 3.1 
+
+| Défaut | Famille | Correction |
+|---|---|---|
+| Mot de passe écrit en clair dans le Dockerfile | Sécurité | Suppression de DB_PASSWORD et injection de la variable au démarrage du conteneur |
+| Application exécutée en root | Sécurité | Utilisation de USER node |
+| Absence de .dockerignore et copie de fichiers potentiellement sensibles | Sécurité | Création du .dockerignore et copie ciblée |
+| Utilisation de node:latest | Reproductibilité | Utilisation d'une version précise |
+| Utilisation de npm install | Reproductibilité | Utilisation de npm ci |
+| Copie de tout le projet avant l'installation des dépendances | Performance | Copie des fichiers package.json et package-lock.json en premier pour exploiter le cache Docker |
+| Image trop lourde et installation des dépendances de dev | Performance | Utilisation d'une image slim et de npm ci --omit=dev |
+| Démarrage avec CMD npm start | Exploitation | Utilisation de CMD ["node", "src/server.js"] |
+
+## 3.2 
+
+La suppression du fichier .env du suivi Git ne supprime pas son contenu de l'historique des commits.  
+Les anciens mots de passe restent accessibles dans les anciennes versions du dépôt.
+

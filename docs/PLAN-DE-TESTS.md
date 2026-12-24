@@ -1,4 +1,5 @@
 | Route ou règle | Test unitaire ? | Test d'intégration ? | Commentaire |
+|---|---|---|---|
 | GET /api/materiels | oui | oui | ... |
 | POST /api/prets | oui | oui |... |
 | GET /api/health | oui | ... || ... |

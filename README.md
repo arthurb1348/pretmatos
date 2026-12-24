@@ -37,12 +37,15 @@ Avec la base de `docker compose` (port 3307 sur le poste) :
 
 ```bash
 # Git Bash ou Linux
-DB_PORT=3307 DB_USER=pretmatos DB_PASSWORD=Pr3tM@tos-dev DB_NAME=pretmatos npm run test:integration
+DB_PORT=3307 DB_USER="<utilisateur>" DB_PASSWORD="<mot_de_passe>" DB_NAME="<base>" npm run test:integration
 ```
 
 ```powershell
 # PowerShell
-$env:DB_PORT="3307"; $env:DB_USER="pretmatos"; $env:DB_PASSWORD="Pr3tM@tos-dev"; $env:DB_NAME="pretmatos"
+$env:DB_PORT="3307"
+$env:DB_USER="<utilisateur>"
+$env:DB_PASSWORD="<mot_de_passe>"
+$env:DB_NAME="<base>"
 npm run test:integration
 ```
 
